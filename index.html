@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 🎆</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:radial-gradient(circle at top,#1a002b,#000);
+  color:white;
+  font-family:'Segoe UI',sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.card{
+  background:rgba(0,0,0,0.65);
+  padding:30px;
+  border-radius:25px;
+  width:90%;
+  max-width:420px;
+  text-align:center;
+  box-shadow:0 0 40px rgba(255,215,0,0.5);
+  animation:fade 1s ease;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:scale(0.9);}
+  to{opacity:1; transform:scale(1);}
+}
+
+h1{
+  font-size:32px;
+  color:#ffd700;
+}
+
+p{
+  font-size:17px;
+  line-height:1.8;
+}
+
+button{
+  margin-top:20px;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d6d;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.confetti{
+  position:absolute;
+  width:8px;
+  height:8px;
+  background:gold;
+  animation:fall 3s linear infinite;
+}
+
+@keyframes fall{
+  from{transform:translateY(-10px);}
+  to{transform:translateY(110vh);}
+}
+
+.corner{
+  position:fixed;
+  bottom:10px;
+  right:10px;
+  font-size:12px;
+  opacity:0.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="content"></div>
+<div class="corner">✨ New Year Special</div>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let page=1;
+
+function playMusic(){
+  let m=document.getElementById("music");
+  m.volume=0.6;
+  m.play();
+}
+
+function nextPage(){
+  playMusic();
+  page++;
+  render();
+}
+
+function confetti(){
+  for(let i=0;i<30;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"%";
+    c.style.animationDuration=(2+Math.random()*3)+"s";
+    document.body.appendChild(c);
+  }
+}
+
+function render(){
+  const c=document.getElementById("content");
+
+  if(page===1){
+    c.innerHTML=`
+    <h1>🎆 Happy New Year 🎆</h1>
+    <p>
+    ek naya saal,<br>
+    naye khwab,<br>
+    aur bohot saari khushiyaan…
+    </p>
+    <button onclick="nextPage()">Next ➜</button>
+    `;
+  }
+
+  if(page===2){
+    c.innerHTML=`
+    <p>
+    jo saal gaya usne bohot kuch sikhaya,<br>
+    aur jo aa raha hai,<br>
+    woh aur behtar hoga 🤍
+    </p>
+    <button onclick="nextPage()">Next ➜</button>
+    `;
+  }
+
+  if(page===3){
+    c.innerHTML=`
+    <p>
+    dua hai ke yeh saal tumhari zindagi me<br>
+    sukoon, success aur muskurahatein le aaye ✨
+    </p>
+    <button onclick="nextPage()">Final 🎉</button>
+    `;
+  }
+
+  if(page===4){
+    confetti();
+    c.innerHTML=`
+    <h2>✨ Happy New Year 2026 ✨</h2>
+    <p>
+    hamesha khush raho,<br>
+    aur apne khwabon par yaqeen rakho 🌙
+    </p>
+    `;
+  }
+}
+
+render();
+</script>
+
+</body>
+</html>
